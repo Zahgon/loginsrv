@@ -1,13 +1,8 @@
 package login
 
 import (
-	"bytes"
-	"html/template"
-	"io/ioutil"
 	"net/http"
-	"strings"
 
-	"github.com/tarent/loginsrv/logging"
 	"github.com/tarent/loginsrv/model"
 )
 
@@ -143,59 +138,6 @@ type loginFormData struct {
 	UserInfo      model.UserInfo
 }
 
-func writeLoginForm(w http.ResponseWriter, params loginFormData) {
-	funcMap := template.FuncMap{
-		"ucfirst":   ucfirst,
-		"trimRight": strings.TrimRight,
-	}
-	templateName := "loginForm"
-	if params.Config != nil && params.Config.Template != "" {
-		templateName = params.Config.Template
-	}
-	t := template.New(templateName).Funcs(funcMap)
-	t = template.Must(t.Parse(partials))
-	if params.Config != nil && params.Config.Template != "" {
-		customTemplate, err := ioutil.ReadFile(params.Config.Template)
-		if err != nil {
-			logging.Logger.WithError(err).Error()
-			w.WriteHeader(500)
-			w.Write([]byte(`Internal Server Error`))
-			return
-		}
+func writeLoginForm(w http.ResponseWriter, params loginFormData) { _ = "STUB: not implemented"; return }
 
-		t, err = t.Parse(string(customTemplate))
-		if err != nil {
-			logging.Logger.WithError(err).Error()
-			w.WriteHeader(500)
-			w.Write([]byte(`Internal Server Error`))
-			return
-		}
-	} else {
-		t = template.Must(t.Parse(layout))
-	}
-
-	b := bytes.NewBuffer(nil)
-	err := t.Execute(b, params)
-	if err != nil {
-		logging.Logger.WithError(err).Error()
-		w.WriteHeader(500)
-		w.Write([]byte(`Internal Server Error`))
-		return
-	}
-
-	w.Header().Set("Cache-Control", "no-cache, no-store, must-revalidate")
-	w.Header().Set("Content-Type", contentTypeHTML)
-	if params.Error {
-		w.WriteHeader(500)
-	}
-
-	w.Write(b.Bytes())
-}
-
-func ucfirst(in string) string {
-	if in == "" {
-		return ""
-	}
-
-	return strings.ToUpper(in[0:1]) + in[1:]
-}
+func ucfirst(in string) string { _ = "STUB: not implemented"; return "" }

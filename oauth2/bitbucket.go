@@ -48,46 +48,12 @@ type email struct {
 }
 
 // getPrimaryEmailAddress retrieve the primary email address of the user
-func (e *emails) getPrimaryEmailAddress() string {
-	for _, val := range e.Values {
-		if val.IsPrimary {
-			return val.Email
-		}
-	}
-	return ""
-}
+func (e *emails) getPrimaryEmailAddress() string { _ = "STUB: not implemented"; return "" }
 
 // getBitbucketEmails Retrieves bitbucket user emails from the Bitbucket API emails service
 func getBitbucketEmails(token TokenInfo) (emails, error) {
-	emailUrl := fmt.Sprintf("%v/user/emails?access_token=%v", bitbucketAPI, token.AccessToken)
-	userEmails := emails{}
-	resp, err := http.Get(emailUrl)
-
-	if err != nil {
-		return emails{}, err
-	}
-	defer resp.Body.Close()
-
-	if !strings.Contains(resp.Header.Get("Content-Type"), "application/json") {
-		return emails{}, fmt.Errorf("wrong content-type on bitbucket get user emails: %v", resp.Header.Get("Content-Type"))
-	}
-
-	if resp.StatusCode != 200 {
-		return emails{}, fmt.Errorf("got http status %v on bitbucket get user emails", resp.StatusCode)
-	}
-
-	b, err := ioutil.ReadAll(resp.Body)
-	if err != nil {
-		return emails{}, fmt.Errorf("error reading bitbucket get user emails: %v", err)
-	}
-
-	err = json.Unmarshal(b, &userEmails)
-
-	if err != nil {
-		return emails{}, fmt.Errorf("error parsing bitbucket get user emails: %v", err)
-	}
-
-	return userEmails, nil
+	_ = "STUB: not implemented"
+	return *new(emails), nil
 }
 
 var providerBitbucket = Provider{

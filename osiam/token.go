@@ -1,8 +1,6 @@
 package osiam
 
 import (
-	"fmt"
-	"strconv"
 	"time"
 )
 
@@ -27,20 +25,14 @@ type Timestamp struct {
 
 // UnmarshalJSON does the unmarshaling
 func (timestamp *Timestamp) UnmarshalJSON(b []byte) (err error) {
-	i, err := strconv.ParseInt(string(b), 10, 64)
-	if err != nil {
-		return err
-	}
-	timestamp.T = time.Unix(i, 0)
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // MarshalJSON does the marshaling
 func (timestamp *Timestamp) MarshalJSON() ([]byte, error) {
-	if timestamp.T.UnixNano() == nilTime {
-		return []byte("null"), nil
-	}
-	return []byte(fmt.Sprintf("%d", timestamp.T.Unix())), nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 var nilTime = (time.Time{}).UnixNano()

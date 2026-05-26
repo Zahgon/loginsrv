@@ -29,26 +29,16 @@ type Provider struct {
 var provider = map[string]Provider{}
 
 // RegisterProvider an Oauth provider
-func RegisterProvider(p Provider) {
-	provider[p.Name] = p
-}
+func RegisterProvider(p Provider) { _ = "STUB: not implemented"; return }
 
 // UnRegisterProvider removes a provider
-func UnRegisterProvider(name string) {
-	delete(provider, name)
-}
+func UnRegisterProvider(name string) { _ = "STUB: not implemented"; return }
 
 // GetProvider returns a provider
 func GetProvider(providerName string) (Provider, bool) {
-	p, exist := provider[providerName]
-	return p, exist
+	_ = "STUB: not implemented"
+	return *new(Provider), false
 }
 
 // ProviderList returns the names of all registered provider
-func ProviderList() []string {
-	list := make([]string, 0, len(provider))
-	for k := range provider {
-		list = append(list, k)
-	}
-	return list
-}
+func ProviderList() []string { _ = "STUB: not implemented"; return nil }

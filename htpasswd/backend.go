@@ -1,10 +1,8 @@
 package htpasswd
 
 import (
-	"errors"
 	"github.com/tarent/loginsrv/login"
 	"github.com/tarent/loginsrv/model"
-	"strings"
 )
 
 // ProviderName const
@@ -21,19 +19,8 @@ func init() {
 
 // BackendFactory creates a htpasswd backend
 func BackendFactory(config map[string]string) (login.Backend, error) {
-	var files []string
-
-	if f, exist := config["file"]; exist {
-		for _, file := range strings.Split(f, ";") {
-			files = append(files, file)
-		}
-	}
-
-	if len(files) == 0 {
-		return nil, errors.New(`missing parameter "file" for htpasswd provider`)
-	}
-
-	return NewBackend(files)
+	_ = "STUB: not implemented"
+	return *new(login.Backend), nil
 }
 
 // Backend is a htpasswd based authentication backend.
@@ -42,21 +29,10 @@ type Backend struct {
 }
 
 // NewBackend creates a new Backend and verifies the parameters.
-func NewBackend(filenames []string) (*Backend, error) {
-	auth, err := NewAuth(filenames)
-	return &Backend{
-		auth,
-	}, err
-}
+func NewBackend(filenames []string) (*Backend, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // Authenticate the user
 func (sb *Backend) Authenticate(username, password string) (bool, model.UserInfo, error) {
-	authenticated, err := sb.auth.Authenticate(username, password)
-	if authenticated && err == nil {
-		return authenticated, model.UserInfo{
-			Origin: ProviderName,
-			Sub:    username,
-		}, err
-	}
-	return false, model.UserInfo{}, err
+	_ = "STUB: not implemented"
+	return false, *new(model.UserInfo), nil
 }

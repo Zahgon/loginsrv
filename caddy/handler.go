@@ -1,11 +1,10 @@
 package caddy
 
 import (
+	"net/http"
+
 	"github.com/caddyserver/caddy/caddyhttp/httpserver"
 	"github.com/tarent/loginsrv/login"
-	"context"
-	"net/http"
-	"strings"
 )
 
 // CaddyHandler is the loginsrv handler wrapper for caddy
@@ -17,32 +16,17 @@ type CaddyHandler struct {
 
 // NewCaddyHandler create the handler
 func NewCaddyHandler(next httpserver.Handler, loginHandler *login.Handler, config *login.Config) *CaddyHandler {
-	h := &CaddyHandler{
-		next:         next,
-		config:       config,
-		loginHandler: loginHandler,
-	}
-	return h
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (h *CaddyHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) (int, error) {
+	_ = "STUB: not implemented"
 	//Fetch jwt token. If valid set a Caddy replacer for {user}
-	userInfo, valid := h.loginHandler.GetToken(r)
-	if valid {
-		// let upstream middleware (e.g. fastcgi and cgi) know about authenticated
-		// user; this replaces the request with a wrapped instance
-		r = r.WithContext(context.WithValue(r.Context(),
-		httpserver.RemoteUserCtxKey, userInfo.Sub))
-	
-		// Provide username to be used in log by replacer
-		repl := httpserver.NewReplacer(r, nil, "-")
-		repl.Set("user", userInfo.Sub)
-	}
-
-	if strings.HasPrefix(r.URL.Path, h.config.LoginPath) {
-		h.loginHandler.ServeHTTP(w, r)
-		return 0, nil
-	}
-
-	return h.next.ServeHTTP(w, r)
+	return 0, nil
 }
+
+// let upstream middleware (e.g. fastcgi and cgi) know about authenticated
+// user; this replaces the request with a wrapped instance
+
+// Provide username to be used in log by replacer
